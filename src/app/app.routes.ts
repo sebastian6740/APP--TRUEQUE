@@ -2,7 +2,6 @@ import { Routes } from '@angular/router';
 import { inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { AuthService } from './core/services/auth.service';
-import { SuscripcionComponent } from './pages/suscripcion/suscripcion.component';
 
 export const routes: Routes = [
   {
@@ -69,7 +68,7 @@ export const routes: Routes = [
   },
   {
     path: 'suscripcion',
-    component: SuscripcionComponent
+    loadComponent: () => import('./pages/suscripcion/suscripcion.component').then(m => m.SuscripcionComponent)
   },
   {
     path: '**',
